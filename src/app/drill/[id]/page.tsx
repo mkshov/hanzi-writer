@@ -68,7 +68,7 @@ export default function DrillPage() {
             setCount(c => c + 1);
             setCharIndex(0); // Restart word
           }
-        }, 300);
+        }, 150);
       },
     });
   }, [currentChar, size, charIndex, chars.length]);
@@ -80,7 +80,7 @@ export default function DrillPage() {
     } else {
       initFreeMode();
     }
-  }, [mode, charIndex, chars.length, startGuidedRound]);
+  }, [mode, charIndex, chars.length, startGuidedRound, count]);
 
   const initFreeMode = useCallback(async () => {
     if (!containerRef.current || !currentChar) return;
