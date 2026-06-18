@@ -14,9 +14,12 @@ export async function fetchVocabulary(): Promise<Vocabulary[]> {
 export async function addVocabularyWord(
   word: Omit<Vocabulary, "id" | "created_at">
 ): Promise<Vocabulary> {
+  // Attach the current user's ID so RLS can scope it to their account
+  const { data: { user } } = await supabase.auth.getUser();
+
   const { data, error } = await supabase
     .from("vocabulary")
-    .insert([word])
+    .insert([{ ...word, user_id: user?.id ?? null }])
     .select()
     .single();
 

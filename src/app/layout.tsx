@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import BottomNav from "@/components/BottomNav";
+import AuthProvider from "@/components/AuthProvider";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
@@ -38,8 +39,10 @@ export default function RootLayout({
 				<link rel="preconnect" href="https://fonts.googleapis.com" />
 			</head>
 			<body>
-				<main>{children}</main>
-				<BottomNav />
+				<AuthProvider>
+					<main>{children}</main>
+					<BottomNav />
+				</AuthProvider>
 			</body>
 		</html>
 	);

@@ -39,6 +39,7 @@ interface PracticeStore {
   // Vocabulary (Supabase)
   vocabulary: Vocabulary[];
   hydrateVocabulary: () => Promise<void>;
+  clearVocabulary: () => void;
   addWord: (word: Omit<Vocabulary, "id" | "created_at">) => Promise<Vocabulary>;
   deleteWord: (id: string) => Promise<void>;
 
@@ -80,6 +81,8 @@ export const usePracticeStore = create<PracticeStore>((set, get) => ({
       console.error("Failed to load vocabulary from Supabase:", err);
     }
   },
+
+  clearVocabulary: () => set({ vocabulary: [] }),
 
   addWord: async (wordData) => {
     try {
