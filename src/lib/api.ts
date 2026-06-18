@@ -14,12 +14,16 @@ export async function fetchVocabulary(): Promise<Vocabulary[]> {
 export async function addVocabularyWord(
   word: Omit<Vocabulary, "id" | "created_at">
 ): Promise<Vocabulary> {
-  // Attach the current user's ID so RLS can scope it to their account
-  const { data: { user } } = await supabase.auth.getUser();
+  // Use getSession() — reads from localStorage, no network call, more reliable
+  const { data: { session } } = await supabase.auth.getSession();
+
+  if (!session?.user?.id) {
+    throw new Error("Необходимо авторизоваться для добавления слов");
+  }
 
   const { data, error } = await supabase
     .from("vocabulary")
-    .insert([{ ...word, user_id: user?.id ?? null }])
+    .insert([{ ...word, user_id: session.user.id }])
     .select()
     .single();
 
